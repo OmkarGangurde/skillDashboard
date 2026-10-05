@@ -4,6 +4,7 @@ import { generateObject } from 'ai';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
+import { revalidatePath } from 'next/cache';
 
 const google = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -95,6 +96,9 @@ export async function generateDailyTasks(maxTimeHours: number = 1) {
         }
       });
     }
+
+    revalidatePath('/today');
+    revalidatePath('/dashboard');
 
     return { success: true, tasks: object.tasks };
   } catch (error: any) {

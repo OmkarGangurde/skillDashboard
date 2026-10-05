@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { GeneratedDomainPlan } from "./generateDomain";
 
 export async function saveGeneratedDomain(plan: GeneratedDomainPlan) {
@@ -57,6 +58,10 @@ export async function saveGeneratedDomain(plan: GeneratedDomainPlan) {
       });
     }
   }
+
+  revalidatePath('/skills');
+  revalidatePath('/dashboard');
+  revalidatePath('/goals');
 
   return domain;
 }
