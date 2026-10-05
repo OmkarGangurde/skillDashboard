@@ -23,9 +23,13 @@ export default function GenerateTasksButton({ disabled }: { disabled?: boolean }
   const handleGenerate = async () => {
     setLoading(true);
     try {
-      await generateDailyTasks(parseFloat(hours) || 1);
-      setIsOpen(false);
-      router.refresh();
+      const result = await generateDailyTasks(parseFloat(hours) || 1);
+      if (!result.success) {
+        alert("Failed to generate tasks. Error: " + result.error);
+      } else {
+        setIsOpen(false);
+        router.refresh();
+      }
     } catch (e: any) {
       console.error(e);
       alert("Failed to generate tasks. Error: " + (e.message || "Unknown error"));

@@ -45,56 +45,61 @@ export async function generateDailyTasks(maxTimeHours: number = 1) {
      SubSkills: ${skill.subSkills.map(s => s.name).join(", ")}`;
   }).join("\n");
 
-  const { object } = await generateObject({
-    // @ts-ignore
-    model: google('gemini-3.6-flash'),
-    schema: DailyTasksSchema,
-    prompt: `You are a learning coach designing a daily study/practice plan for the user.
-    Here are the user's current active skills and their progress:
-    
-    ${contextStr}
-    
-    Generate daily tasks tailored to this specific progress state. 
-    - For 'New/Learning' skills, generate simple 'learning' or 'deliberate_practice' tasks.
-    - For 'Needs Review' or 'In Progress' skills, generate 'review' or 'deliberate_practice' tasks.
-    
-    CRITICAL CONSTRAINT: 
-    The user only has ${maxTimeHours} hour(s) today (${maxTimeMinutes} minutes total).
-    The SUM of 'estimatedMinutes' across ALL generated tasks MUST NOT EXCEED ${maxTimeMinutes} minutes.
-    Generate fewer tasks if necessary to respect this limit.
-    
-    You MUST assign each task to the exact 'Skill ID' provided in the context above.
-    
-    Output exactly matching the JSON schema.`,
-  });
+  try {
+    const { object } = await generateObject({
+      // @ts-ignore
+      model: google('gemini-3.6-flash'),
+      schema: DailyTasksSchema,
+      prompt: `You are a learning coach designing a daily study/practice plan for the user.
+      Here are the user's current active skills and their progress:
+      
+      ${contextStr}
+      
+      Generate daily tasks tailored to this specific progress state. 
+      - For 'New/Learning' skills, generate simple 'learning' or 'deliberate_practice' tasks.
+      - For 'Needs Review' or 'In Progress' skills, generate 'review' or 'deliberate_practice' tasks.
+      
+      CRITICAL CONSTRAINT: 
+      The user only has ${maxTimeHours} hour(s) today (${maxTimeMinutes} minutes total).
+      The SUM of 'estimatedMinutes' across ALL generated tasks MUST NOT EXCEED ${maxTimeMinutes} minutes.
+      Generate fewer tasks if necessary to respect this limit.
+      
+      You MUST assign each task to the exact 'Skill ID' provided in the context above.
+      
+      Output exactly matching the JSON schema.`,
+    });
 
-  // Save the generated tasks to the database
-  for (const taskData of object.tasks) {
-    // Optionally find the SubSkill ID if a subskill name was generated
-    let subSkillId = null;
-    if (taskData.subSkillName) {
-      const subSkill = await prisma.subSkill.findFirst({
-        where: { skillId: taskData.skillId, name: taskData.subSkillName }
+    // Save the generated tasks to the database
+    for (const taskData of object.tasks) {
+      // Optionally find the SubSkill ID if a subskill name was generated
+      let subSkillId = null;
+      if (taskData.subSkillName) {
+        const subSkill = await prisma.subSkill.findFirst({
+          where: { skillId: taskData.skillId, name: taskData.subSkillName }
+        });
+        if (subSkill) subSkillId = subSkill.id;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      await prisma.task.create({
+        data: {
+          skillId: taskData.skillId,
+          subSkillId: subSkillId,
+          title: taskData.title,
+          type: taskData.type,
+          difficulty: taskData.difficulty,
+          estimatedMinutes: taskData.estimatedMinutes,
+          completed: false,
+          date: today
+        }
       });
-      if (subSkill) subSkillId = subSkill.id;
     }
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    await prisma.task.create({
-      data: {
-        skillId: taskData.skillId,
-        subSkillId: subSkillId,
-        title: taskData.title,
-        type: taskData.type,
-        difficulty: taskData.difficulty,
-        estimatedMinutes: taskData.estimatedMinutes,
-        completed: false,
-        date: today
-      }
-    });
+    return { success: true, tasks: object.tasks };
+  } catch (error: any) {
+    console.error("Task generation error:", error);
+    return { success: false, error: error.message || String(error) };
   }
-
-  return object.tasks;
 }
