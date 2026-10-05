@@ -26,9 +26,9 @@ export default function GenerateTasksButton({ disabled }: { disabled?: boolean }
       await generateDailyTasks(parseFloat(hours) || 1);
       setIsOpen(false);
       router.refresh();
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("Failed to generate tasks. Make sure you have active skills.");
+      alert("Failed to generate tasks. Error: " + (e.message || "Unknown error"));
     } finally {
       setLoading(false);
     }

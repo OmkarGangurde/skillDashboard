@@ -8,6 +8,8 @@ import prisma from "@/lib/prisma";
 import GenerateTasksButton from "./GenerateTasksButton";
 import TaskListClient from "./TaskListClient";
 
+export const maxDuration = 60; // 60 seconds timeout
+
 export default async function TodayPage() {
   // Fetch tasks for today.
   const today = new Date();
