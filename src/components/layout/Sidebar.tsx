@@ -63,10 +63,10 @@ export function Sidebar() {
         <div className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium">
           <div className="h-8 w-8 rounded-full bg-muted overflow-hidden">
             {/* Avatar placeholder */}
-            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix" alt="User Avatar" />
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Omkar" alt="User Avatar" />
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-medium">Felix</span>
+            <span className="text-sm font-medium">Omkar</span>
             <span className="text-xs text-muted-foreground">Pro Plan</span>
           </div>
         </div>
