@@ -69,5 +69,5 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## 👨‍💻 Author
 
 **Omkar Gangurde**
-* [LinkedIn](https://www.linkedin.com/in/omkargangurde) *(Make sure to link your actual profile!)*
-* [Portfolio](https://skill-dashboard-ashy.vercel.app/dashboard)
+* [LinkedIn](https://www.linkedin.com/in/omkar-gangurde/)
+* [Portfolio](https://data-alchemist-eight-gold.vercel.app/)
