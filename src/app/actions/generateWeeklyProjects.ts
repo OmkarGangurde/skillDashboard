@@ -89,6 +89,7 @@ export async function generateWeeklyProjects() {
     revalidatePath('/projects');
     revalidatePath('/today');
     revalidatePath('/dashboard');
+    revalidatePath('/reviews');
 
     return { success: true, projects: object.projects };
   } catch (error: any) {

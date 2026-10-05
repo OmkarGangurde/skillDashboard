@@ -99,6 +99,7 @@ export async function generateDailyTasks(maxTimeHours: number = 1) {
 
     revalidatePath('/today');
     revalidatePath('/dashboard');
+    revalidatePath('/reviews');
 
     return { success: true, tasks: object.tasks };
   } catch (error: any) {

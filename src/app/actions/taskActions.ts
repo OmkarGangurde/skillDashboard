@@ -70,6 +70,7 @@ export async function updateTaskStatus(taskId: string, completed: boolean) {
   revalidatePath('/projects');
   revalidatePath('/skills');
   revalidatePath('/dashboard');
+  revalidatePath('/reviews');
   return updatedTask;
 }
 
@@ -80,6 +81,7 @@ export async function updateTaskTitle(taskId: string, title: string) {
   });
   revalidatePath('/today');
   revalidatePath('/projects');
+  revalidatePath('/reviews');
   return result;
 }
 
@@ -89,5 +91,6 @@ export async function deleteTask(taskId: string) {
   });
   revalidatePath('/today');
   revalidatePath('/projects');
+  revalidatePath('/reviews');
   return result;
 }

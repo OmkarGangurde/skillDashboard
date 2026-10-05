@@ -62,6 +62,7 @@ export async function saveGeneratedDomain(plan: GeneratedDomainPlan) {
   revalidatePath('/skills');
   revalidatePath('/dashboard');
   revalidatePath('/goals');
+  revalidatePath('/reviews');
 
   return domain;
 }
