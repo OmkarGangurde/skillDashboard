@@ -23,29 +23,28 @@ const DailyTasksSchema = z.object({
 export async function generateDailyTasks(maxTimeHours: number = 1) {
   const maxTimeMinutes = maxTimeHours * 60;
 
-  // Fetch active skills (not fully mastered) to give AI context
-  const activeSkills = await prisma.skill.findMany({
-    where: { score: { lt: 100 } },
-    include: {
-      subSkills: true,
-      domain: true
-    },
-    take: 5, // Just top 5 to keep context reasonable
-    orderBy: { level: 'asc' } // Learn beginner skills first
-  });
-
-  if (activeSkills.length === 0) {
-    throw new Error("No active skills found to generate tasks for.");
-  }
-
-  const contextStr = activeSkills.map(skill => {
-    // If score is > 80, it's basically learned, need review. If score is low, need to learn.
-    const status = skill.score > 80 ? "Needs Review" : (skill.score > 20 ? "In Progress" : "New/Learning");
-    return `Domain: ${skill.domain.name} | Skill [ID: ${skill.id}]: ${skill.name} (Score: ${Math.round(skill.score)}% - ${status})
-     SubSkills: ${skill.subSkills.map(s => s.name).join(", ")}`;
-  }).join("\n");
-
   try {
+    const activeSkills = await prisma.skill.findMany({
+      where: { score: { lt: 100 } },
+      include: {
+        subSkills: true,
+        domain: true
+      },
+      take: 5, // Just top 5 to keep context reasonable
+      orderBy: { level: 'asc' } // Learn beginner skills first
+    });
+
+    if (activeSkills.length === 0) {
+      return { success: false, error: "No active skills found to generate tasks for." };
+    }
+
+    const contextStr = activeSkills.map(skill => {
+      // If score is > 80, it's basically learned, need review. If score is low, need to learn.
+      const status = skill.score > 80 ? "Needs Review" : (skill.score > 20 ? "In Progress" : "New/Learning");
+      return `Domain: ${skill.domain.name} | Skill [ID: ${skill.id}]: ${skill.name} (Score: ${Math.round(skill.score)}% - ${status})
+       SubSkills: ${skill.subSkills.map(s => s.name).join(", ")}`;
+    }).join("\n");
+
     const { object } = await generateObject({
       // @ts-ignore
       model: google('gemini-3.6-flash'),
