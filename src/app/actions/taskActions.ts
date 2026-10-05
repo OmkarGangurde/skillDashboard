@@ -71,6 +71,7 @@ export async function updateTaskStatus(taskId: string, completed: boolean) {
   revalidatePath('/skills');
   revalidatePath('/dashboard');
   revalidatePath('/reviews');
+  revalidatePath('/analytics');
   return updatedTask;
 }
 
