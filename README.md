@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧠 SkillDash: AI-Powered Autonomous Learning Engine
 
-## Getting Started
+![SkillDash Cover](https://github.com/user-attachments/assets/cover-image-placeholder.png) <!-- Update this with an actual screenshot when uploading to GitHub -->
 
-First, run the development server:
+**[🚀 Live Demo](https://skill-dashboard-ashy.vercel.app/dashboard)**
 
+SkillDash is a full-stack, AI-driven learning platform designed to accelerate skill mastery through dynamic curriculum generation and intelligent spaced repetition. Instead of relying on static courses, users input a high-level goal, and the platform autonomously architectures a complete learning roadmap, tracks execution, and schedules reviews based on retention algorithms.
+
+---
+
+## 🌟 Key Features
+
+* **🤖 AI Curriculum Architect:** Enter a goal (e.g., "Master Machine Learning"), and the AI (Google Gemini 3.6 Flash) automatically breaks it down into structured Domains, Skills, and Sub-skills, ordered by difficulty.
+* **📅 Dynamic Daily Task Generation:** The AI Coach generates highly personalized daily study tasks based on your current mastery scores and time constraints.
+* **🔁 Spaced Repetition Engine:** A built-in review system continuously monitors your learning velocity and automatically schedules weak skills for review before you forget them.
+* **📊 Advanced Analytics Dashboard:** Visualizes your Learning Velocity, Focus Quality, Accuracy Trends, and a dynamic Weekly Scorecard.
+* **💬 Interactive AI Coach:** Report your progress naturally via a chat interface. The AI parses your message, updates your database progress in real-time, and calculates mastery boosts.
+* **✨ Modern, Premium UX:** Built with Tailwind CSS, shadcn/ui, and Framer Motion for beautiful, responsive micro-animations and loading states.
+
+## 🛠️ Tech Stack
+
+* **Framework:** [Next.js 14](https://nextjs.org/) (App Router, React Server Components)
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
+* **Database & ORM:** [PostgreSQL](https://www.postgresql.org/) (hosted on Neon) with [Prisma](https://www.prisma.io/)
+* **AI Integration:** [Vercel AI SDK](https://sdk.vercel.ai/) & Google Generative AI (Gemini)
+* **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Framer Motion](https://www.framer.com/motion/), [Recharts](https://recharts.org/)
+* **Deployment:** [Vercel](https://vercel.com/) (Edge caching with `revalidatePath` for real-time synchronization)
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/OmkarGangurde/skillDashboard.git
+cd skillDashboard
 ```
 
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Set up Environment Variables
+Create a `.env` file in the root directory and add the following keys:
+```env
+# Your PostgreSQL connection string (e.g., Neon DB)
+DATABASE_URL="postgres://user:password@host/db?sslmode=require"
+
+# Google Gemini API Key
+GEMINI_API_KEY="your_api_key_here"
+```
+
+### 4. Setup the Database
+Generate the Prisma client and push the schema to your database:
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 5. Start the Development Server
+```bash
+npm run dev
+```
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 👨‍💻 Author
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Omkar Gangurde**
+* [LinkedIn](https://www.linkedin.com/in/omkargangurde) *(Make sure to link your actual profile!)*
+* [Portfolio](https://skill-dashboard-ashy.vercel.app/dashboard)
