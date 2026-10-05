@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, Wand2, Loader2, Save } from "lucide-react";
 import { generateDomainPlan, GeneratedDomainPlan } from "../actions/generateDomain";
 import { saveGeneratedDomain } from "../actions/saveDomain";
+import { LoadingMessages } from "@/components/ui/loading-messages";
 
 export default function NewDomainDialog() {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,10 +73,22 @@ export default function NewDomainDialog() {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
             />
-            <Button onClick={handleGenerate} disabled={loading || !prompt} className="w-full">
-              {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Wand2 className="w-4 h-4 mr-2" />}
-              {loading ? "Designing Curriculum..." : "Generate Mastery Plan"}
-            </Button>
+            {loading ? (
+              <LoadingMessages 
+                messages={[
+                  "Structuring curriculum architecture...",
+                  "Your AI Coach is gathering learning resources...",
+                  "Designing a step-by-step roadmap...",
+                  "Calibrating difficulty curve...",
+                  "Finalizing your mastery plan..."
+                ]}
+              />
+            ) : (
+              <Button onClick={handleGenerate} disabled={!prompt} className="w-full">
+                <Wand2 className="w-4 h-4 mr-2" />
+                Generate Mastery Plan
+              </Button>
+            )}
           </div>
         ) : (
           <div className="flex flex-col gap-8">

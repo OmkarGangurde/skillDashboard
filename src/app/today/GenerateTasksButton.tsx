@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { LoadingMessages } from "@/components/ui/loading-messages";
 
 export default function GenerateTasksButton({ disabled }: { disabled?: boolean }) {
   const [loading, setLoading] = useState(false);
@@ -44,31 +45,44 @@ export default function GenerateTasksButton({ disabled }: { disabled?: boolean }
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wand2 className="w-4 h-4" />}
         {loading ? "Generating..." : "Generate Today's Plan"}
       </Button>
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <Dialog open={isOpen} onOpenChange={(open) => { if (!loading) setIsOpen(open); }}>
       <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Generate Daily Plan</DialogTitle>
-          <DialogDescription>
-            How much time do you have to study today? (in hours)
-          </DialogDescription>
-        </DialogHeader>
-        <div className="py-4">
-          <input
-            type="number"
-            min="0.5"
-            step="0.5"
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-            value={hours}
-            onChange={(e) => setHours(e.target.value)}
+        {loading ? (
+          <LoadingMessages 
+            messages={[
+              "Analyzing your skill progress...",
+              "Your AI Coach is personalizing your plan...",
+              "Selecting the best tasks for today...",
+              "Optimizing for maximum skill retention...",
+              "Almost there..."
+            ]}
           />
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-          <Button onClick={handleGenerate} disabled={loading}>
-            {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-            Generate
-          </Button>
-        </DialogFooter>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle>Generate Daily Plan</DialogTitle>
+              <DialogDescription>
+                How much time do you have to study today? (in hours)
+              </DialogDescription>
+            </DialogHeader>
+            <div className="py-4">
+              <input
+                type="number"
+                min="0.5"
+                step="0.5"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={hours}
+                onChange={(e) => setHours(e.target.value)}
+              />
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
+              <Button onClick={handleGenerate}>
+                Generate
+              </Button>
+            </DialogFooter>
+          </>
+        )}
       </DialogContent>
     </Dialog>
     </>
