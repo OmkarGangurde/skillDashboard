@@ -165,8 +165,8 @@ export default function TaskListClient({ initialTasks }: { initialTasks: TaskPro
                       <div className="pt-1 flex flex-col items-center">
                         <Checkbox 
                           checked={task.completed} 
-                          disabled
-                          title="Progress is updated automatically via the AI Coach report"
+                          onCheckedChange={() => handleToggleComplete(task.id, task.completed)}
+                          title="Click to toggle or use the AI Coach"
                         />
                       </div>
                       <div className="flex-1">
