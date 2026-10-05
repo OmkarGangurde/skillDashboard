@@ -44,15 +44,7 @@ export default function GenerateProjectsButton() {
       <Dialog open={isOpen} onOpenChange={(open) => { if (!loading) setIsOpen(open); }}>
         <DialogContent className="sm:max-w-md">
           {loading && (
-            <LoadingMessages 
-              messages={[
-                "Reviewing your mastered skills...",
-                "Brainstorming practical applications...",
-                "Designing hands-on deliverables...",
-                "Structuring your weekly project...",
-                "Almost ready..."
-              ]}
-            />
+            <LoadingMessages category="projects" />
           )}
         </DialogContent>
       </Dialog>

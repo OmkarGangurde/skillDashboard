@@ -48,15 +48,7 @@ export default function GenerateTasksButton({ disabled }: { disabled?: boolean }
       <Dialog open={isOpen} onOpenChange={(open) => { if (!loading) setIsOpen(open); }}>
       <DialogContent>
         {loading ? (
-          <LoadingMessages 
-            messages={[
-              "Analyzing your skill progress...",
-              "Your AI Coach is personalizing your plan...",
-              "Selecting the best tasks for today...",
-              "Optimizing for maximum skill retention...",
-              "Almost there..."
-            ]}
-          />
+          <LoadingMessages category="tasks" />
         ) : (
           <>
             <DialogHeader>

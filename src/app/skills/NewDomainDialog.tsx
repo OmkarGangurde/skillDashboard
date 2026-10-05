@@ -74,15 +74,7 @@ export default function NewDomainDialog() {
               onChange={(e) => setPrompt(e.target.value)}
             />
             {loading ? (
-              <LoadingMessages 
-                messages={[
-                  "Structuring curriculum architecture...",
-                  "Your AI Coach is gathering learning resources...",
-                  "Designing a step-by-step roadmap...",
-                  "Calibrating difficulty curve...",
-                  "Finalizing your mastery plan..."
-                ]}
-              />
+              <LoadingMessages category="domain" />
             ) : (
               <Button onClick={handleGenerate} disabled={!prompt} className="w-full">
                 <Wand2 className="w-4 h-4 mr-2" />
