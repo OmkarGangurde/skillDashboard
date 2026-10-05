@@ -1,52 +1,64 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 // --- SKILLS ---
 
 export async function createSkill(domainId: string, name: string) {
-  // get highest level to append at the end
   const lastSkill = await prisma.skill.findFirst({
     where: { domainId },
     orderBy: { level: 'desc' }
   });
   const level = lastSkill ? lastSkill.level + 1 : 1;
 
-  return await prisma.skill.create({
+  const result = await prisma.skill.create({
     data: { domainId, name, level, score: 0 }
   });
+  revalidatePath('/skills');
+  return result;
 }
 
 export async function updateSkillName(skillId: string, name: string) {
-  return await prisma.skill.update({
+  const result = await prisma.skill.update({
     where: { id: skillId },
     data: { name }
   });
+  revalidatePath('/skills');
+  return result;
 }
 
 export async function deleteSkill(skillId: string) {
-  return await prisma.skill.delete({
+  const result = await prisma.skill.delete({
     where: { id: skillId }
   });
+  revalidatePath('/skills');
+  return result;
 }
 
 // --- SUB-SKILLS ---
 
 export async function createSubSkill(skillId: string, name: string) {
-  return await prisma.subSkill.create({
+  const result = await prisma.subSkill.create({
     data: { skillId, name, score: 0 }
   });
+  revalidatePath('/skills');
+  return result;
 }
 
 export async function updateSubSkillName(subSkillId: string, name: string) {
-  return await prisma.subSkill.update({
+  const result = await prisma.subSkill.update({
     where: { id: subSkillId },
     data: { name }
   });
+  revalidatePath('/skills');
+  return result;
 }
 
 export async function deleteSubSkill(subSkillId: string) {
-  return await prisma.subSkill.delete({
+  const result = await prisma.subSkill.delete({
     where: { id: subSkillId }
   });
+  revalidatePath('/skills');
+  return result;
 }

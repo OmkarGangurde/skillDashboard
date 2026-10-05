@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 export async function updateTaskStatus(taskId: string, completed: boolean) {
   const task = await prisma.task.findUnique({
@@ -65,18 +66,28 @@ export async function updateTaskStatus(taskId: string, completed: boolean) {
     }
   }
 
+  revalidatePath('/today');
+  revalidatePath('/projects');
+  revalidatePath('/skills');
+  revalidatePath('/dashboard');
   return updatedTask;
 }
 
 export async function updateTaskTitle(taskId: string, title: string) {
-  return await prisma.task.update({
+  const result = await prisma.task.update({
     where: { id: taskId },
     data: { title }
   });
+  revalidatePath('/today');
+  revalidatePath('/projects');
+  return result;
 }
 
 export async function deleteTask(taskId: string) {
-  return await prisma.task.delete({
+  const result = await prisma.task.delete({
     where: { id: taskId }
   });
+  revalidatePath('/today');
+  revalidatePath('/projects');
+  return result;
 }

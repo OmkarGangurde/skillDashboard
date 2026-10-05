@@ -16,8 +16,6 @@ const geistMono = Geist_Mono({
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 
-export const dynamic = 'force-dynamic';
-
 export const metadata: Metadata = {
   title: "Skill Dashboard",
   description: "Track progress and improve efficiency",
