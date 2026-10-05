@@ -13,11 +13,15 @@ export default function GenerateProjectsButton() {
   const handleGenerate = async () => {
     setLoading(true);
     try {
-      await generateWeeklyProjects();
+      const result = await generateWeeklyProjects();
+      if (!result.success) {
+        alert("Failed: " + result.error);
+        return;
+      }
       router.refresh();
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("Failed to generate projects. Ensure you have domains and skills set up.");
+      alert("Failed to generate projects: " + (e.message || String(e)));
     } finally {
       setLoading(false);
     }
